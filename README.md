@@ -9,7 +9,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Drizzle ORM](https://img.shields.io/badge/Drizzle-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team)
 
-Blog teknis personal buat nulis catatan belajar seputar web development — dilengkapi like, comment, search, dan beberapa fitur bonus lainnya. Dibangun sebagai portfolio & personal branding, sekaligus jadi playground buat belajar stack baru: Astro, Hono, Bun, dan Drizzle ORM.
+Blog teknis personal buat nulis catatan belajar seputar web development — dilengkapi like, comment, search, dan beberapa fitur bonus lainnya.
 
 
 ---
