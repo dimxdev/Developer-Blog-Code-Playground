@@ -66,7 +66,6 @@ Blog teknis personal buat nulis catatan belajar seputar web development — dile
 │       ├── routes/         # Route handlers (articles, search, newsletter)
 │       ├── index.ts         # Hono app
 │       └── server.ts        # Bun.serve entrypoint
-└── docs/              # Dokumentasi project (project.md, design.md, task.md)
 ```
 
 ---
