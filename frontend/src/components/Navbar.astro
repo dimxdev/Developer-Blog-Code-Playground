@@ -1,0 +1,26 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import SearchBar from "./SearchBar";
+
+const links = [
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 md:px-8">
+    <a href="/" class="font-bold tracking-tight">dimxdev</a>
+    <div class="hidden flex-1 justify-center sm:flex">
+      <SearchBar client:idle />
+    </div>
+    <div class="flex items-center gap-6">
+      {links.map((link) => (
+        <a href={link.href} class="text-sm text-fg-muted transition-colors hover:text-fg">
+          {link.label}
+        </a>
+      ))}
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  date: Date;
+  tags: string[];
+  excerpt: string;
+  headingLevel?: "h2" | "h3";
+}
+
+const { slug, title, date, tags, excerpt, headingLevel = "h2" } = Astro.props;
+const Heading = headingLevel;
+
+const formattedDate = date.toLocaleDateString("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<a href={`/blog/${slug}`} class="neu group flex h-full flex-col gap-3 bg-bg p-5">
+  <div class="flex flex-wrap gap-2">
+    {tags.map((tag) => (
+      <span class="neu bg-accent/10 px-2 py-0.5 text-xs font-medium text-fg">
+        {tag}
+      </span>
+    ))}
+  </div>
+  <Heading class="text-xl font-bold tracking-tight group-hover:text-accent-text">
+    {title}
+  </Heading>
+  <p class="flex-1 text-sm text-fg-muted">{excerpt}</p>
+  <time datetime={date.toISOString()} class="text-xs text-fg-muted">
+    {formattedDate}
+  </time>
+</a>

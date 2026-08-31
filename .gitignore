@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+.output/
+.vercel/
+
+# astro
+.astro/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# docs 
+docs/
+CLAUDE.md
+AGENTS.md
+
+# editor/os
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
