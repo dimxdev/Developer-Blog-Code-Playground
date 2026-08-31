@@ -24,7 +24,7 @@ Blog teknis personal buat nulis catatan belajar seputar web development — dile
 - **RSS feed** (`/rss.xml`)
 - **Dark mode** — toggle light/dark, persisted, tanpa flash saat reload
 - **Islands architecture** — Astro render statis by default, cuma komponen interaktif (like/comment/search) yang hydrate JS
-- Desain **minimalist + neubrutalism** di komponen interaktif (lihat [`docs/design.md`](docs/design.md))
+- Desain **minimalist + neubrutalism** di komponen interaktif 
 
 ---
 
