@@ -1,20 +1,12 @@
-# 📦 Developer Blog + Code Playground
+**English** | [Bahasa Indonesia](README.id.md)
 
-[![Astro](https://img.shields.io/badge/Astro-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Bun](https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=FBF0DF)](https://bun.sh)
-[![Hono](https://img.shields.io/badge/Hono-E36002?style=for-the-badge&logo=hono&logoColor=white)](https://hono.dev)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
-[![Drizzle ORM](https://img.shields.io/badge/Drizzle-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team)
+# Developer Blog + Code Playground
 
-Blog teknis personal buat nulis catatan belajar seputar web development — dilengkapi like, comment, search, dan beberapa fitur bonus lainnya.
+A personal technical blog for writing web development learning notes. Articles are written in Markdown or MDX and rendered statically by Astro. Interactive parts (likes, comments, search, view counter, newsletter form) are React islands that talk to a separate API built with Bun and Hono, backed by PostgreSQL.
 
+It is a personal project. Despite the "Code Playground" in the name, the repository does not contain an in-browser code editor: what exists in the code is the blog, its API, and the interactive features listed below.
 
----
-
-## Tampilan
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/developer-blog-1.webp" width="100%" alt="Developer Blog + Code Playground" />
@@ -24,113 +16,90 @@ Blog teknis personal buat nulis catatan belajar seputar web development — dile
   <img src="docs/screenshots/developer-blog-3.webp" width="49%" alt="Developer Blog + Code Playground" />
 </p>
 
-## ✨ Fitur
+## Features
 
-- **Blog konten-first** — artikel Markdown/MDX lewat Astro Content Collections, syntax highlighting (Shiki, dual-theme ikut dark/light), reading time, Table of Contents otomatis, reading progress bar
-- **Like & Comment** — real-time, dengan dedup per fingerprint/session, rate limiting biar gak bisa spam
-- **Search** — full-text-ish search (PostgreSQL `ILIKE`) dengan debounce di frontend
-- **View counter** per artikel
-- **Newsletter subscription** form
-- **RSS feed** (`/rss.xml`)
-- **Dark mode** — toggle light/dark, persisted, tanpa flash saat reload
-- **Islands architecture** — Astro render statis by default, cuma komponen interaktif (like/comment/search) yang hydrate JS
-- Desain **minimalist + neubrutalism** di komponen interaktif 
+- Articles in Markdown/MDX through Astro Content Collections, with Zod-validated front matter.
+- Syntax highlighting (Shiki, following the light/dark theme), estimated reading time, an automatic table of contents, and a reading progress bar.
+- Likes with duplicate prevention per browser fingerprint.
+- Paginated comments.
+- Article search (PostgreSQL `ILIKE` over title, excerpt, and tags) with debounce on the frontend.
+- View counter per article.
+- Newsletter subscription form.
+- Share buttons and an RSS feed at `/rss.xml`.
+- Light/dark mode that is saved and does not flash on reload.
+- Rate limiting on the like, comment, and view endpoints (per minute: 10 likes, 5 comments, 30 views).
+- Pages are static by default; only the interactive components load JavaScript (islands architecture).
 
----
+## Tech stack
 
-## 🛠 Tech Stack
+| Part | Technology |
+|---|---|
+| Frontend | Astro, React 19, Tailwind CSS v4, Framer Motion, MDX, Inter and JetBrains Mono fonts |
+| Backend | Bun, Hono, Zod with `@hono/zod-validator`, `hono-rate-limiter` |
+| Database | PostgreSQL with Drizzle ORM and drizzle-kit |
 
-**Frontend**
-- [Astro](https://astro.build) — SSG, islands architecture
-- [React](https://react.dev) — komponen interaktif (islands)
-- [Tailwind CSS v4](https://tailwindcss.com)
-- [Framer Motion](https://www.framer.com/motion/) — micro-interactions
-- Content Collections (Markdown/MDX) + [Zod](https://zod.dev) schema validation
+## How it works
 
-**Backend**
-- [Bun](https://bun.sh) — runtime
-- [Hono](https://hono.dev) — API framework, Web Standards based
-- [Zod](https://zod.dev) + `@hono/zod-validator` — validasi request
-- `hono-rate-limiter` — proteksi endpoint dari spam
+The blog content lives in `frontend/src/content/blog/` as Markdown files. The database does not store article bodies. It stores article metadata (slug, title, excerpt, tags) used for search, plus like and view counters, comments, and newsletter subscribers. The `seed.ts` script copies the article metadata into the `articles` table.
 
-**Database**
-- PostgreSQL (local dev)
-- [Drizzle ORM](https://orm.drizzle.team) — TypeScript-first query builder
+### API endpoints
 
----
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/articles/:slug/likes` | Like count |
+| `POST` | `/api/articles/:slug/like` | Add a like (one per fingerprint) |
+| `GET` | `/api/articles/:slug/views` | View count |
+| `POST` | `/api/articles/:slug/view` | Add a view |
+| `GET` | `/api/articles/:slug/comments` | Comments (paginated) |
+| `POST` | `/api/articles/:slug/comments` | Add a comment |
+| `GET` | `/api/search?q=` | Search articles |
+| `POST` | `/api/newsletter` | Subscribe to the newsletter |
 
-## 📁 Struktur Project
+## Project structure
 
 ```
 .
-├── frontend/          # Astro + React + Tailwind
+├── frontend/                # Astro + React + Tailwind
 │   └── src/
-│       ├── components/    # Astro components & React islands
-│       ├── content/blog/  # Artikel Markdown/MDX
-│       ├── layouts/       # BaseLayout
-│       ├── lib/            # Helper (reading time, fingerprint)
-│       └── pages/          # Routes (/, /blog, /blog/[slug], /about, /rss.xml)
-├── backend/           # Hono + Bun API
-│   └── src/
-│       ├── db/             # Drizzle schema, client, seed script
-│       ├── routes/         # Route handlers (articles, search, newsletter)
-│       ├── index.ts         # Hono app
-│       └── server.ts        # Bun.serve entrypoint
+│       ├── components/      # Astro components and React islands
+│       ├── content/blog/    # Markdown/MDX articles
+│       ├── layouts/         # BaseLayout
+│       ├── lib/             # Reading time, fingerprint
+│       └── pages/           # /, /blog, /blog/[slug], /about, /rss.xml
+└── backend/                 # Hono + Bun API
+    └── src/
+        ├── db/              # Drizzle schema, client, queries, seed script
+        ├── routes/          # articles, search, newsletter
+        ├── index.ts         # Hono app
+        └── server.ts        # Bun entry point
 ```
 
----
+## Getting started
 
-## 🚀 Menjalankan Secara Lokal
-
-### Prasyarat
-
-- [Bun](https://bun.sh) `>= 1.4`
-- PostgreSQL (local instance)
-
-### 1. Setup Database
+Prerequisites: [Bun](https://bun.sh), Node.js 22.12 or newer (required by the frontend), and a local PostgreSQL instance.
 
 ```bash
+# 1. Database
 createdb devblog
-```
 
-### 2. Backend
-
-```bash
+# 2. Backend
 cd backend
 bun install
-cp .env.example .env   # sesuaikan DATABASE_URL, FRONTEND_URL, PORT
-bunx drizzle-kit push  # apply schema
-bun run src/db/seed.ts # seed metadata artikel (title/excerpt/tags buat search)
-bun run dev             # http://localhost:3000
-```
+cp .env.example .env      # set DATABASE_URL, FRONTEND_URL, PORT
+bunx drizzle-kit push     # apply the schema
+bun run src/db/seed.ts    # seed article metadata used by search
+bun run dev               # http://localhost:3000
 
-### 3. Frontend
-
-```bash
+# 3. Frontend (second terminal)
 cd frontend
 bun install
-cp .env.example .env   # sesuaikan PUBLIC_API_URL
-bun run dev             # http://localhost:4321
+cp .env.example .env      # set PUBLIC_API_URL
+bun run dev               # http://localhost:4321
 ```
 
----
+Environment variables: backend `DATABASE_URL`, `FRONTEND_URL`, `PORT`; frontend `PUBLIC_API_URL`.
 
-## 🔌 API Endpoints
+## Context
 
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/health` | Health check |
-| `GET` | `/api/articles/:slug/likes` | Jumlah like |
-| `POST` | `/api/articles/:slug/like` | Tambah like (dedup fingerprint) |
-| `GET` | `/api/articles/:slug/views` | Jumlah view |
-| `POST` | `/api/articles/:slug/view` | Tambah view |
-| `GET` | `/api/articles/:slug/comments` | Daftar komentar (paginated) |
-| `POST` | `/api/articles/:slug/comments` | Tambah komentar |
-| `GET` | `/api/search?q=` | Cari artikel |
-| `POST` | `/api/newsletter` | Subscribe newsletter |
-
----
-
-
-
-
+Personal project for recording web development learning notes and practicing a split frontend/API architecture.
