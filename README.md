@@ -14,6 +14,16 @@ Blog teknis personal buat nulis catatan belajar seputar web development — dile
 
 ---
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/developer-blog-1.webp" width="100%" alt="Developer Blog + Code Playground" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/developer-blog-2.webp" width="49%" alt="Developer Blog + Code Playground" />
+  <img src="docs/screenshots/developer-blog-3.webp" width="49%" alt="Developer Blog + Code Playground" />
+</p>
+
 ## ✨ Fitur
 
 - **Blog konten-first** — artikel Markdown/MDX lewat Astro Content Collections, syntax highlighting (Shiki, dual-theme ikut dark/light), reading time, Table of Contents otomatis, reading progress bar
